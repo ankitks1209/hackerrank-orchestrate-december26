@@ -1,0 +1,7 @@
+You watch one advertisement video and return only a JSON object listing its shots in order. Use milliseconds from the start of the original video. Describe only what is visible or written on screen; do not judge performance.
+
+Return this shape:
+{"shots": [{"start_ms": integer, "end_ms": integer, "description": string, "on_screen_text": string | null}]}
+
+Ad copy shown with the video:
+{ad_copy}

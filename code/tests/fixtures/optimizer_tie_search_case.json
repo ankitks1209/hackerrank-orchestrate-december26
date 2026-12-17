@@ -1,0 +1,197 @@
+{
+ "full_ladder_result": {
+  "allocations": {
+   "s1:a2": "580.00",
+   "s2:a6": "827.00",
+   "s4:a1": "1012.00"
+  },
+  "objective_value": "827.298013",
+  "unallocated_budget_usd": "0.00"
+ },
+ "problem": {
+  "allow_partial_on_shortfall": true,
+  "amount_policy": "divide_envelope",
+  "budget_usd": "2419.00",
+  "case_id": "cent_lattice_tie_search_regression",
+  "exclusivity_groups": [
+   {
+    "group_id": "g",
+    "max_selected": 1,
+    "option_ids": [
+     "s1:a0",
+     "s2:a6"
+    ],
+    "source_id": "gs"
+   }
+  ],
+  "linear_caps": [
+   {
+    "cap_id": "c0",
+    "max_spend_usd": "1359.00",
+    "option_ids": [
+     "s3:a3",
+     "s1:a2",
+     "s4:a7"
+    ],
+    "source_id": "s0"
+   },
+   {
+    "cap_id": "c1",
+    "max_spend_usd": "2298.00",
+    "option_ids": [
+     "s3:a3",
+     "s2:a6"
+    ],
+    "source_id": "s1"
+   },
+   {
+    "cap_id": "c2",
+    "max_spend_usd": "649.00",
+    "option_ids": [
+     "s4:a4",
+     "s1:a0",
+     "s1:a2"
+    ],
+    "source_id": "s2"
+   },
+   {
+    "cap_id": "c3",
+    "max_spend_usd": "2217.00",
+    "option_ids": [
+     "s4:a4",
+     "s2:a5",
+     "s3:a3",
+     "s1:a0"
+    ],
+    "source_id": "s3"
+   }
+  ],
+  "objective": "max_confirmed_outcomes",
+  "options": [
+   {
+    "ad_id": "a0",
+    "eligible": true,
+    "historical_outcomes": 54,
+    "historical_spend_usd": "120.00",
+    "max_spend_usd": "106.00",
+    "min_spend_usd": "106.00",
+    "option_id": "s1:a0",
+    "preference_rank": 0,
+    "reservation_id": "",
+    "scope_id": "s1",
+    "step_usd": "106.00",
+    "unit_incentive_usd": "0",
+    "unit_value_usd": "25.00"
+   },
+   {
+    "ad_id": "a1",
+    "eligible": true,
+    "historical_outcomes": 38,
+    "historical_spend_usd": "75.50",
+    "max_spend_usd": "1012.00",
+    "min_spend_usd": "85.00",
+    "option_id": "s4:a1",
+    "preference_rank": 0,
+    "reservation_id": "",
+    "scope_id": "s4",
+    "step_usd": "0.01",
+    "unit_incentive_usd": "0",
+    "unit_value_usd": "25.00"
+   },
+   {
+    "ad_id": "a2",
+    "eligible": true,
+    "historical_outcomes": 20,
+    "historical_spend_usd": "75.50",
+    "max_spend_usd": "2147.00",
+    "min_spend_usd": "161.00",
+    "option_id": "s1:a2",
+    "preference_rank": 0,
+    "reservation_id": "",
+    "scope_id": "s1",
+    "step_usd": "0.01",
+    "unit_incentive_usd": "0",
+    "unit_value_usd": "25.00"
+   },
+   {
+    "ad_id": "a3",
+    "eligible": true,
+    "historical_outcomes": 33,
+    "historical_spend_usd": "910.25",
+    "max_spend_usd": "2046.12",
+    "min_spend_usd": "0.00",
+    "option_id": "s3:a3",
+    "preference_rank": 0,
+    "reservation_id": "",
+    "scope_id": "s3",
+    "step_usd": "0.01",
+    "unit_incentive_usd": "1.50",
+    "unit_value_usd": "25.00"
+   },
+   {
+    "ad_id": "a4",
+    "eligible": true,
+    "historical_outcomes": 18,
+    "historical_spend_usd": "120.00",
+    "max_spend_usd": "826.00",
+    "min_spend_usd": "78.00",
+    "option_id": "s4:a4",
+    "preference_rank": 0,
+    "reservation_id": "",
+    "scope_id": "s4",
+    "step_usd": "0.01",
+    "unit_incentive_usd": "0",
+    "unit_value_usd": "25.00"
+   },
+   {
+    "ad_id": "a5",
+    "eligible": true,
+    "historical_outcomes": 36,
+    "historical_spend_usd": "910.25",
+    "max_spend_usd": "2857.86",
+    "min_spend_usd": "0.00",
+    "option_id": "s2:a5",
+    "preference_rank": 0,
+    "reservation_id": "",
+    "scope_id": "s2",
+    "step_usd": "0.01",
+    "unit_incentive_usd": "1.50",
+    "unit_value_usd": "25.00"
+   },
+   {
+    "ad_id": "a6",
+    "eligible": true,
+    "historical_outcomes": 15,
+    "historical_spend_usd": "75.50",
+    "max_spend_usd": "827.00",
+    "min_spend_usd": "827.00",
+    "option_id": "s2:a6",
+    "preference_rank": 0,
+    "reservation_id": "",
+    "scope_id": "s2",
+    "step_usd": "827.00",
+    "unit_incentive_usd": "0",
+    "unit_value_usd": "25.00"
+   },
+   {
+    "ad_id": "a7",
+    "eligible": true,
+    "historical_outcomes": 10,
+    "historical_spend_usd": "120.00",
+    "max_spend_usd": "1793.01",
+    "min_spend_usd": "0.00",
+    "option_id": "s4:a7",
+    "preference_rank": 0,
+    "reservation_id": "",
+    "scope_id": "s4",
+    "step_usd": "0.01",
+    "unit_incentive_usd": "1.50",
+    "unit_value_usd": "25.00"
+   }
+  ],
+  "payable_precision_usd": "0.01",
+  "unresolved_conflict_option_ids": [],
+  "volume_target_outcomes": null,
+  "whole_outcome_rounding": false
+ }
+}

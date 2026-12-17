@@ -1,0 +1,9 @@
+Read the marketing-request sentences below and return only a JSON object. Copy every "excerpt" exactly from the sentences. Do not compute anything.
+{"amount_directive": {"kind": "divide_budget"|"fixed_spend"|"volume_target"|"none", "excerpt": string, "amount_usd": number|null, "volume": number|null},
+"required_explanations": [{"topic": string, "excerpt": string}],
+"test_request": {"requested": boolean, "element": "opening_shot"|"copy"|"image"|"other"|null, "needs_timestamp": boolean, "excerpt": string|null},
+"constraints": [{"kind": "eligibility"|"cap"|"minimum_evidence"|"booking"|"other", "excerpt": string, "ad_id": string|null, "scope_id": string|null, "quantity": number|null}],
+"qualifying_event_excerpt": string|null}
+Put each sentence that restricts eligibility, spend, booking or evidence in "constraints". Use null or [] when absent.
+Sentences:
+{question}

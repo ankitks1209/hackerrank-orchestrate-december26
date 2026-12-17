@@ -1,0 +1,792 @@
+{
+  "suite_id": "m4_optimization_contract_v1",
+  "scenarios": [
+    {
+      "scenario_id": "S01_crossing_triangle_divisible_subcent",
+      "description": "Design-doc M4 benchmark (part 1): 3 placements with $0.01 pairwise caps under divisible spending yield 1.5 cents ($0.015), whereas greedy stops at 1.0 cent ($0.01).",
+      "problem": {
+        "case_id": "m4_s01",
+        "budget_usd": "0.02",
+        "objective": "max_confirmed_outcomes",
+        "amount_policy": "divide_envelope",
+        "volume_target_outcomes": null,
+        "allow_partial_on_shortfall": false,
+        "whole_outcome_rounding": false,
+        "payable_precision_usd": "0.001",
+        "unresolved_conflict_option_ids": [],
+        "options": [
+          {
+            "option_id": "scope_1:ad_a:",
+            "scope_id": "scope_1",
+            "ad_id": "ad_a",
+            "reservation_id": "",
+            "eligible": true,
+            "historical_spend_usd": "1.00",
+            "historical_outcomes": 100,
+            "unit_value_usd": null,
+            "unit_incentive_usd": "0.00",
+            "min_spend_usd": "0.00",
+            "max_spend_usd": "0.01",
+            "step_usd": "0.001",
+            "preference_rank": 0
+          },
+          {
+            "option_id": "scope_2:ad_b:",
+            "scope_id": "scope_2",
+            "ad_id": "ad_b",
+            "reservation_id": "",
+            "eligible": true,
+            "historical_spend_usd": "1.00",
+            "historical_outcomes": 100,
+            "unit_value_usd": null,
+            "unit_incentive_usd": "0.00",
+            "min_spend_usd": "0.00",
+            "max_spend_usd": "0.01",
+            "step_usd": "0.001",
+            "preference_rank": 0
+          },
+          {
+            "option_id": "scope_3:ad_c:",
+            "scope_id": "scope_3",
+            "ad_id": "ad_c",
+            "reservation_id": "",
+            "eligible": true,
+            "historical_spend_usd": "1.00",
+            "historical_outcomes": 100,
+            "unit_value_usd": null,
+            "unit_incentive_usd": "0.00",
+            "min_spend_usd": "0.00",
+            "max_spend_usd": "0.01",
+            "step_usd": "0.001",
+            "preference_rank": 0
+          }
+        ],
+        "linear_caps": [
+          {
+            "cap_id": "cap_ab",
+            "source_id": "limit_ab",
+            "option_ids": ["scope_1:ad_a:", "scope_2:ad_b:"],
+            "max_spend_usd": "0.01"
+          },
+          {
+            "cap_id": "cap_ac",
+            "source_id": "limit_ac",
+            "option_ids": ["scope_1:ad_a:", "scope_3:ad_c:"],
+            "max_spend_usd": "0.01"
+          },
+          {
+            "cap_id": "cap_bc",
+            "source_id": "limit_bc",
+            "option_ids": ["scope_2:ad_b:", "scope_3:ad_c:"],
+            "max_spend_usd": "0.01"
+          }
+        ],
+        "exclusivity_groups": []
+      },
+      "expected_result": {
+        "laminar_valid_for_greedy": false,
+        "required_solver_regime": "lp_crossing",
+        "allocations": {
+          "scope_1:ad_a:": "0.005",
+          "scope_2:ad_b:": "0.005",
+          "scope_3:ad_c:": "0.005"
+        },
+        "unallocated_budget_usd": "0.005",
+        "objective_value": "1.500",
+        "suboptimal_greedy_allocations": {
+          "scope_1:ad_a:": "0.010"
+        },
+        "suboptimal_greedy_objective": "1.000"
+      }
+    },
+    {
+      "scenario_id": "S02_crossing_triangle_whole_cent_increment",
+      "description": "Design-doc M4 benchmark (part 2): same 3-placement pairwise $0.01 triangle with whole-cent increments ($0.01) has a 1-cent ($0.01) discrete optimum; naive coordinate rounding of (0.005, 0.005, 0.005) either violates caps ($0.03) or loses all spend ($0.00).",
+      "problem": {
+        "case_id": "m4_s02",
+        "budget_usd": "0.02",
+        "objective": "max_confirmed_outcomes",
+        "amount_policy": "divide_envelope",
+        "volume_target_outcomes": null,
+        "allow_partial_on_shortfall": false,
+        "whole_outcome_rounding": false,
+        "payable_precision_usd": "0.01",
+        "unresolved_conflict_option_ids": [],
+        "options": [
+          {
+            "option_id": "scope_1:ad_a:",
+            "scope_id": "scope_1",
+            "ad_id": "ad_a",
+            "reservation_id": "",
+            "eligible": true,
+            "historical_spend_usd": "1.00",
+            "historical_outcomes": 120,
+            "unit_value_usd": null,
+            "unit_incentive_usd": "0.00",
+            "min_spend_usd": "0.00",
+            "max_spend_usd": "0.01",
+            "step_usd": "0.01",
+            "preference_rank": 0
+          },
+          {
+            "option_id": "scope_2:ad_b:",
+            "scope_id": "scope_2",
+            "ad_id": "ad_b",
+            "reservation_id": "",
+            "eligible": true,
+            "historical_spend_usd": "1.00",
+            "historical_outcomes": 100,
+            "unit_value_usd": null,
+            "unit_incentive_usd": "0.00",
+            "min_spend_usd": "0.00",
+            "max_spend_usd": "0.01",
+            "step_usd": "0.01",
+            "preference_rank": 0
+          },
+          {
+            "option_id": "scope_3:ad_c:",
+            "scope_id": "scope_3",
+            "ad_id": "ad_c",
+            "reservation_id": "",
+            "eligible": true,
+            "historical_spend_usd": "1.00",
+            "historical_outcomes": 100,
+            "unit_value_usd": null,
+            "unit_incentive_usd": "0.00",
+            "min_spend_usd": "0.00",
+            "max_spend_usd": "0.01",
+            "step_usd": "0.01",
+            "preference_rank": 0
+          }
+        ],
+        "linear_caps": [
+          {
+            "cap_id": "cap_ab",
+            "source_id": "limit_ab",
+            "option_ids": ["scope_1:ad_a:", "scope_2:ad_b:"],
+            "max_spend_usd": "0.01"
+          },
+          {
+            "cap_id": "cap_ac",
+            "source_id": "limit_ac",
+            "option_ids": ["scope_1:ad_a:", "scope_3:ad_c:"],
+            "max_spend_usd": "0.01"
+          },
+          {
+            "cap_id": "cap_bc",
+            "source_id": "limit_bc",
+            "option_ids": ["scope_2:ad_b:", "scope_3:ad_c:"],
+            "max_spend_usd": "0.01"
+          }
+        ],
+        "exclusivity_groups": []
+      },
+      "expected_result": {
+        "laminar_valid_for_greedy": false,
+        "required_solver_regime": "discrete_enumeration",
+        "allocations": {
+          "scope_1:ad_a:": "0.01"
+        },
+        "unallocated_budget_usd": "0.01",
+        "objective_value": "1.20"
+      }
+    },
+    {
+      "scenario_id": "S03_crossing_star_greedy_trap",
+      "description": "Design-doc Alternatives Considered proof: caps A+B <= $1 and A+C <= $1 on $2 budget with yields A=3, B=2, C=2; greedy picks A=$1 (yield 3) blocking B and C, whereas LP funds B=$1 and C=$1 (yield 4).",
+      "problem": {
+        "case_id": "m4_s03",
+        "budget_usd": "2.00",
+        "objective": "max_confirmed_outcomes",
+        "amount_policy": "divide_envelope",
+        "volume_target_outcomes": null,
+        "allow_partial_on_shortfall": false,
+        "whole_outcome_rounding": false,
+        "payable_precision_usd": "0.01",
+        "unresolved_conflict_option_ids": [],
+        "options": [
+          {
+            "option_id": "scope_1:ad_a:",
+            "scope_id": "scope_1",
+            "ad_id": "ad_a",
+            "reservation_id": "",
+            "eligible": true,
+            "historical_spend_usd": "10.00",
+            "historical_outcomes": 30,
+            "unit_value_usd": null,
+            "unit_incentive_usd": "0.00",
+            "min_spend_usd": "0.00",
+            "max_spend_usd": "1.00",
+            "step_usd": "0.01",
+            "preference_rank": 0
+          },
+          {
+            "option_id": "scope_2:ad_b:",
+            "scope_id": "scope_2",
+            "ad_id": "ad_b",
+            "reservation_id": "",
+            "eligible": true,
+            "historical_spend_usd": "10.00",
+            "historical_outcomes": 20,
+            "unit_value_usd": null,
+            "unit_incentive_usd": "0.00",
+            "min_spend_usd": "0.00",
+            "max_spend_usd": "1.00",
+            "step_usd": "0.01",
+            "preference_rank": 0
+          },
+          {
+            "option_id": "scope_3:ad_c:",
+            "scope_id": "scope_3",
+            "ad_id": "ad_c",
+            "reservation_id": "",
+            "eligible": true,
+            "historical_spend_usd": "10.00",
+            "historical_outcomes": 20,
+            "unit_value_usd": null,
+            "unit_incentive_usd": "0.00",
+            "min_spend_usd": "0.00",
+            "max_spend_usd": "1.00",
+            "step_usd": "0.01",
+            "preference_rank": 0
+          }
+        ],
+        "linear_caps": [
+          {
+            "cap_id": "cap_ab",
+            "source_id": "limit_ab",
+            "option_ids": ["scope_1:ad_a:", "scope_2:ad_b:"],
+            "max_spend_usd": "1.00"
+          },
+          {
+            "cap_id": "cap_ac",
+            "source_id": "limit_ac",
+            "option_ids": ["scope_1:ad_a:", "scope_3:ad_c:"],
+            "max_spend_usd": "1.00"
+          }
+        ],
+        "exclusivity_groups": []
+      },
+      "expected_result": {
+        "laminar_valid_for_greedy": false,
+        "required_solver_regime": "lp_crossing",
+        "allocations": {
+          "scope_2:ad_b:": "1.00",
+          "scope_3:ad_c:": "1.00"
+        },
+        "unallocated_budget_usd": "0.00",
+        "objective_value": "4.00",
+        "suboptimal_greedy_allocations": {
+          "scope_1:ad_a:": "1.00"
+        },
+        "suboptimal_greedy_objective": "3.00"
+      }
+    },
+    {
+      "scenario_id": "S04_laminar_equal_rates_unequal_amount_evidence",
+      "description": "Two placements share identical $8.00/outcome primary metric in one $100 shared scope, but ad_1 has only $35 supported ceiling while ad_2 supports $100; laminar greedy/envelope fulfillment fills $35 on ad_1 + $65 on ad_2 (or $100 full envelope at $8/outcome).",
+      "problem": {
+        "case_id": "m4_s04",
+        "budget_usd": "100.00",
+        "objective": "cost_per_outcome",
+        "amount_policy": "divide_envelope",
+        "volume_target_outcomes": null,
+        "allow_partial_on_shortfall": false,
+        "whole_outcome_rounding": false,
+        "payable_precision_usd": "0.01",
+        "unresolved_conflict_option_ids": [],
+        "options": [
+          {
+            "option_id": "scope_10:ad_1:",
+            "scope_id": "scope_10",
+            "ad_id": "ad_1",
+            "reservation_id": "",
+            "eligible": true,
+            "historical_spend_usd": "80.00",
+            "historical_outcomes": 10,
+            "unit_value_usd": null,
+            "unit_incentive_usd": "0.00",
+            "min_spend_usd": "0.00",
+            "max_spend_usd": "35.00",
+            "step_usd": "0.01",
+            "preference_rank": 0
+          },
+          {
+            "option_id": "scope_10:ad_2:",
+            "scope_id": "scope_10",
+            "ad_id": "ad_2",
+            "reservation_id": "",
+            "eligible": true,
+            "historical_spend_usd": "80.00",
+            "historical_outcomes": 10,
+            "unit_value_usd": null,
+            "unit_incentive_usd": "0.00",
+            "min_spend_usd": "0.00",
+            "max_spend_usd": "100.00",
+            "step_usd": "0.01",
+            "preference_rank": 0
+          }
+        ],
+        "linear_caps": [
+          {
+            "cap_id": "scope_10_cap",
+            "source_id": "scope_10",
+            "option_ids": ["scope_10:ad_1:", "scope_10:ad_2:"],
+            "max_spend_usd": "100.00"
+          }
+        ],
+        "exclusivity_groups": []
+      },
+      "expected_result": {
+        "laminar_valid_for_greedy": true,
+        "required_solver_regime": "greedy_laminar",
+        "allocations": {
+          "scope_10:ad_1:": "35.00",
+          "scope_10:ad_2:": "65.00"
+        },
+        "unallocated_budget_usd": "0.00",
+        "objective_value": "12.50"
+      }
+    },
+    {
+      "scenario_id": "S05_volume_target_least_spend",
+      "description": "Explicit volume target of at least 10 outcomes with $100 budget: choose least spend by filling the $6/order option to its $48 cap (8 outcomes) and buying the remaining 2 outcomes at $9/order ($18), for $66 total and $34 unallocated.",
+      "problem": {
+        "case_id": "m4_s05",
+        "budget_usd": "100.00",
+        "objective": "cost_per_outcome",
+        "amount_policy": "volume_target",
+        "volume_target_outcomes": "10",
+        "allow_partial_on_shortfall": false,
+        "whole_outcome_rounding": false,
+        "payable_precision_usd": "0.01",
+        "unresolved_conflict_option_ids": [],
+        "options": [
+          {
+            "option_id": "scope_1:ad_fast:",
+            "scope_id": "scope_1",
+            "ad_id": "ad_fast",
+            "reservation_id": "",
+            "eligible": true,
+            "historical_spend_usd": "60.00",
+            "historical_outcomes": 10,
+            "unit_value_usd": null,
+            "unit_incentive_usd": "0.00",
+            "min_spend_usd": "0.00",
+            "max_spend_usd": "48.00",
+            "step_usd": "0.01",
+            "preference_rank": 0
+          },
+          {
+            "option_id": "scope_2:ad_second:",
+            "scope_id": "scope_2",
+            "ad_id": "ad_second",
+            "reservation_id": "",
+            "eligible": true,
+            "historical_spend_usd": "90.00",
+            "historical_outcomes": 10,
+            "unit_value_usd": null,
+            "unit_incentive_usd": "0.00",
+            "min_spend_usd": "0.00",
+            "max_spend_usd": "54.00",
+            "step_usd": "0.01",
+            "preference_rank": 0
+          }
+        ],
+        "linear_caps": [],
+        "exclusivity_groups": []
+      },
+      "expected_result": {
+        "laminar_valid_for_greedy": true,
+        "required_solver_regime": "greedy_laminar",
+        "allocations": {
+          "scope_1:ad_fast:": "48.00",
+          "scope_2:ad_second:": "18.00"
+        },
+        "unallocated_budget_usd": "34.00",
+        "objective_value": "10.00"
+      }
+    },
+    {
+      "scenario_id": "S06_volume_target_infeasible_shortfall_hold",
+      "description": "Infeasible at-least 20 outcomes target when total supported capacity across all eligible placements is 14 outcomes and partial rollout is unauthorized -> hold full $150 budget.",
+      "problem": {
+        "case_id": "m4_s06",
+        "budget_usd": "150.00",
+        "objective": "cost_per_outcome",
+        "amount_policy": "volume_target",
+        "volume_target_outcomes": "20",
+        "allow_partial_on_shortfall": false,
+        "whole_outcome_rounding": false,
+        "payable_precision_usd": "0.01",
+        "unresolved_conflict_option_ids": [],
+        "options": [
+          {
+            "option_id": "scope_1:ad_fast:",
+            "scope_id": "scope_1",
+            "ad_id": "ad_fast",
+            "reservation_id": "",
+            "eligible": true,
+            "historical_spend_usd": "60.00",
+            "historical_outcomes": 10,
+            "unit_value_usd": null,
+            "unit_incentive_usd": "0.00",
+            "min_spend_usd": "0.00",
+            "max_spend_usd": "84.00",
+            "step_usd": "0.01",
+            "preference_rank": 0
+          }
+        ],
+        "linear_caps": [],
+        "exclusivity_groups": []
+      },
+      "expected_result": {
+        "laminar_valid_for_greedy": true,
+        "required_solver_regime": "all_hold",
+        "allocations": {},
+        "unallocated_budget_usd": "150.00",
+        "objective_value": "0.00",
+        "expected_hold_reason": "infeasible_volume_target"
+      }
+    },
+    {
+      "scenario_id": "S07_rate_only_without_positive_amount_evidence",
+      "description": "Rate-only cost_per_outcome request with neither an envelope/fixed-spend directive nor a documented minimum positive booking increment -> $0 allocated, full $140 held.",
+      "problem": {
+        "case_id": "m4_s07",
+        "budget_usd": "140.00",
+        "objective": "cost_per_outcome",
+        "amount_policy": "rank_minimum_increment",
+        "volume_target_outcomes": null,
+        "allow_partial_on_shortfall": false,
+        "whole_outcome_rounding": false,
+        "payable_precision_usd": "0.01",
+        "unresolved_conflict_option_ids": [],
+        "options": [
+          {
+            "option_id": "scope_1:ad_ranked:",
+            "scope_id": "scope_1",
+            "ad_id": "ad_ranked",
+            "reservation_id": "",
+            "eligible": true,
+            "historical_spend_usd": "70.00",
+            "historical_outcomes": 10,
+            "unit_value_usd": null,
+            "unit_incentive_usd": "0.00",
+            "min_spend_usd": "0.00",
+            "max_spend_usd": "140.00",
+            "step_usd": "0.00",
+            "preference_rank": 0
+          }
+        ],
+        "linear_caps": [],
+        "exclusivity_groups": []
+      },
+      "expected_result": {
+        "laminar_valid_for_greedy": false,
+        "required_solver_regime": "all_hold",
+        "allocations": {},
+        "unallocated_budget_usd": "140.00",
+        "objective_value": "0.00",
+        "expected_hold_reason": "no_supported_positive_buy"
+      }
+    },
+    {
+      "scenario_id": "S08_net_value_floor_rounding_nonpositive_hold",
+      "description": "Scored case_59 pattern: indivisible $135 reservation with $15.00 unit contribution and $0.55 incentive ($14.45 net/order); continuous projection 9.691 orders looks profitable (+$5.04), but required whole-outcome floor rounding yields 9 orders ($130.05 - $135.00 = -$4.95) -> hold all $135.",
+      "problem": {
+        "case_id": "m4_s08",
+        "budget_usd": "135.00",
+        "objective": "net_value",
+        "amount_policy": "divide_envelope",
+        "volume_target_outcomes": null,
+        "allow_partial_on_shortfall": false,
+        "whole_outcome_rounding": true,
+        "payable_precision_usd": "0.01",
+        "unresolved_conflict_option_ids": [],
+        "options": [
+          {
+            "option_id": "scope_la:ad_tea:block_135",
+            "scope_id": "scope_la",
+            "ad_id": "ad_tea",
+            "reservation_id": "block_135",
+            "eligible": true,
+            "historical_spend_usd": "139.30",
+            "historical_outcomes": 10,
+            "unit_value_usd": "15.00",
+            "unit_incentive_usd": "0.55",
+            "min_spend_usd": "135.00",
+            "max_spend_usd": "135.00",
+            "step_usd": "135.00",
+            "preference_rank": 0
+          }
+        ],
+        "linear_caps": [],
+        "exclusivity_groups": [
+          {
+            "group_id": "la_slot",
+            "source_id": "case_59",
+            "option_ids": ["scope_la:ad_tea:block_135"],
+            "max_selected": 1
+          }
+        ]
+      },
+      "expected_result": {
+        "laminar_valid_for_greedy": false,
+        "required_solver_regime": "all_hold",
+        "allocations": {},
+        "unallocated_budget_usd": "135.00",
+        "objective_value": "0.00",
+        "expected_hold_reason": "nonpositive_net_value"
+      }
+    },
+    {
+      "scenario_id": "S09_mixed_exclusive_indivisible_plus_divisible_remainder",
+      "description": "ad-limit_707/709 pattern on $180 budget: exclusive indivisible block A ($131, 22 orders) vs exclusive indivisible block B ($62, 13 orders), plus divisible market C ($6/order up to $114 cap, 19 orders). Picking the larger block A leaves $49 for C (22 + 8.167 = 30.167 orders); block B plus full C yields 13 + 19 = 32 orders on $176, leaving $4 unallocated.",
+      "problem": {
+        "case_id": "m4_s09",
+        "budget_usd": "180.00",
+        "objective": "max_confirmed_outcomes",
+        "amount_policy": "divide_envelope",
+        "volume_target_outcomes": null,
+        "allow_partial_on_shortfall": false,
+        "whole_outcome_rounding": false,
+        "payable_precision_usd": "0.01",
+        "unresolved_conflict_option_ids": [],
+        "options": [
+          {
+            "option_id": "scope_1:ad_a:res_131",
+            "scope_id": "scope_1",
+            "ad_id": "ad_a",
+            "reservation_id": "res_131",
+            "eligible": true,
+            "historical_spend_usd": "131.00",
+            "historical_outcomes": 22,
+            "unit_value_usd": null,
+            "unit_incentive_usd": "0.00",
+            "min_spend_usd": "131.00",
+            "max_spend_usd": "131.00",
+            "step_usd": "131.00",
+            "preference_rank": 0
+          },
+          {
+            "option_id": "scope_1:ad_b:res_62",
+            "scope_id": "scope_1",
+            "ad_id": "ad_b",
+            "reservation_id": "res_62",
+            "eligible": true,
+            "historical_spend_usd": "62.00",
+            "historical_outcomes": 13,
+            "unit_value_usd": null,
+            "unit_incentive_usd": "0.00",
+            "min_spend_usd": "62.00",
+            "max_spend_usd": "62.00",
+            "step_usd": "62.00",
+            "preference_rank": 0
+          },
+          {
+            "option_id": "scope_2:ad_c:",
+            "scope_id": "scope_2",
+            "ad_id": "ad_c",
+            "reservation_id": "",
+            "eligible": true,
+            "historical_spend_usd": "60.00",
+            "historical_outcomes": 10,
+            "unit_value_usd": null,
+            "unit_incentive_usd": "0.00",
+            "min_spend_usd": "0.00",
+            "max_spend_usd": "114.00",
+            "step_usd": "0.01",
+            "preference_rank": 0
+          }
+        ],
+        "linear_caps": [],
+        "exclusivity_groups": [
+          {
+            "group_id": "scope_1_exclusive_flight",
+            "source_id": "ad-limit_707_709",
+            "option_ids": ["scope_1:ad_a:res_131", "scope_1:ad_b:res_62"],
+            "max_selected": 1
+          }
+        ]
+      },
+      "expected_result": {
+        "laminar_valid_for_greedy": false,
+        "required_solver_regime": "discrete_enumeration",
+        "allocations": {
+          "scope_1:ad_b:res_62": "62.00",
+          "scope_2:ad_c:": "114.00"
+        },
+        "unallocated_budget_usd": "4.00",
+        "objective_value": "32.00"
+      }
+    },
+    {
+      "scenario_id": "S10_unit_capacity_ceiling_and_shared_cap",
+      "description": "Placement has $90 nominal ad cap, $120 budget, and remaining_capacity=7 units at $8.00/outcome -> unit capacity tightens option max_spend_usd to $56.00; second ad in shared $100 cap takes $44.00, holding $20.00.",
+      "problem": {
+        "case_id": "m4_s10",
+        "budget_usd": "120.00",
+        "objective": "cost_per_outcome",
+        "amount_policy": "divide_envelope",
+        "volume_target_outcomes": null,
+        "allow_partial_on_shortfall": false,
+        "whole_outcome_rounding": false,
+        "payable_precision_usd": "0.01",
+        "unresolved_conflict_option_ids": [],
+        "options": [
+          {
+            "option_id": "scope_1:ad_1:",
+            "scope_id": "scope_1",
+            "ad_id": "ad_1",
+            "reservation_id": "",
+            "eligible": true,
+            "historical_spend_usd": "80.00",
+            "historical_outcomes": 10,
+            "unit_value_usd": null,
+            "unit_incentive_usd": "0.00",
+            "min_spend_usd": "0.00",
+            "max_spend_usd": "56.00",
+            "step_usd": "0.01",
+            "preference_rank": 0
+          },
+          {
+            "option_id": "scope_1:ad_2:",
+            "scope_id": "scope_1",
+            "ad_id": "ad_2",
+            "reservation_id": "",
+            "eligible": true,
+            "historical_spend_usd": "100.00",
+            "historical_outcomes": 10,
+            "unit_value_usd": null,
+            "unit_incentive_usd": "0.00",
+            "min_spend_usd": "0.00",
+            "max_spend_usd": "90.00",
+            "step_usd": "0.01",
+            "preference_rank": 0
+          }
+        ],
+        "linear_caps": [
+          {
+            "cap_id": "shared_cap_100",
+            "source_id": "case_82_style_shared_cap",
+            "option_ids": ["scope_1:ad_1:", "scope_1:ad_2:"],
+            "max_spend_usd": "100.00"
+          }
+        ],
+        "exclusivity_groups": []
+      },
+      "expected_result": {
+        "laminar_valid_for_greedy": true,
+        "required_solver_regime": "greedy_laminar",
+        "allocations": {
+          "scope_1:ad_1:": "56.00",
+          "scope_1:ad_2:": "44.00"
+        },
+        "unallocated_budget_usd": "20.00",
+        "objective_value": "11.40"
+      }
+    },
+    {
+      "scenario_id": "S11_unresolved_conflicting_clauses_withheld_spend",
+      "description": "Two equally authoritative conflicting limits on ad_1 ($100 vs $0) place ad_1 in unresolved_conflict_option_ids, withholding its dependent spend while clean ad_2 takes its $60 cap and $40 is held.",
+      "problem": {
+        "case_id": "m4_s11",
+        "budget_usd": "100.00",
+        "objective": "cost_per_outcome",
+        "amount_policy": "divide_envelope",
+        "volume_target_outcomes": null,
+        "allow_partial_on_shortfall": false,
+        "whole_outcome_rounding": false,
+        "payable_precision_usd": "0.01",
+        "unresolved_conflict_option_ids": ["scope_1:ad_1:"],
+        "options": [
+          {
+            "option_id": "scope_1:ad_1:",
+            "scope_id": "scope_1",
+            "ad_id": "ad_1",
+            "reservation_id": "",
+            "eligible": true,
+            "historical_spend_usd": "50.00",
+            "historical_outcomes": 10,
+            "unit_value_usd": null,
+            "unit_incentive_usd": "0.00",
+            "min_spend_usd": "0.00",
+            "max_spend_usd": "100.00",
+            "step_usd": "0.01",
+            "preference_rank": 0
+          },
+          {
+            "option_id": "scope_2:ad_2:",
+            "scope_id": "scope_2",
+            "ad_id": "ad_2",
+            "reservation_id": "",
+            "eligible": true,
+            "historical_spend_usd": "60.00",
+            "historical_outcomes": 10,
+            "unit_value_usd": null,
+            "unit_incentive_usd": "0.00",
+            "min_spend_usd": "0.00",
+            "max_spend_usd": "60.00",
+            "step_usd": "0.01",
+            "preference_rank": 0
+          }
+        ],
+        "linear_caps": [],
+        "exclusivity_groups": []
+      },
+      "expected_result": {
+        "laminar_valid_for_greedy": true,
+        "required_solver_regime": "greedy_laminar",
+        "allocations": {
+          "scope_2:ad_2:": "60.00"
+        },
+        "unallocated_budget_usd": "40.00",
+        "objective_value": "10.00",
+        "expected_hold_reason": "unresolved_clause_conflict"
+      }
+    },
+    {
+      "scenario_id": "S12_zero_budget_all_hold",
+      "description": "Sample case_34 pattern: request budget_usd is $0.00 -> immediate all_hold with $0.00 unallocated.",
+      "problem": {
+        "case_id": "m4_s12",
+        "budget_usd": "0.00",
+        "objective": "cost_per_outcome",
+        "amount_policy": "divide_envelope",
+        "volume_target_outcomes": null,
+        "allow_partial_on_shortfall": false,
+        "whole_outcome_rounding": false,
+        "payable_precision_usd": "0.01",
+        "unresolved_conflict_option_ids": [],
+        "options": [
+          {
+            "option_id": "scope_29:ad_13:",
+            "scope_id": "scope_29",
+            "ad_id": "ad_13",
+            "reservation_id": "",
+            "eligible": true,
+            "historical_spend_usd": "90.00",
+            "historical_outcomes": 15,
+            "unit_value_usd": null,
+            "unit_incentive_usd": "0.00",
+            "min_spend_usd": "0.00",
+            "max_spend_usd": "0.00",
+            "step_usd": "0.01",
+            "preference_rank": 0
+          }
+        ],
+        "linear_caps": [],
+        "exclusivity_groups": []
+      },
+      "expected_result": {
+        "laminar_valid_for_greedy": true,
+        "required_solver_regime": "all_hold",
+        "allocations": {},
+        "unallocated_budget_usd": "0.00",
+        "objective_value": "0.00",
+        "expected_hold_reason": "zero_budget"
+      }
+    }
+  ]
+}
